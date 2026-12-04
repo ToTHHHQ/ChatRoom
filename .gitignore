@@ -1,0 +1,6 @@
+build/
+bin/
+*.o
+*.pro.user
+*.log
+docs/images/*.tmp
