@@ -121,13 +121,16 @@ void ChatServer::onReadyRead()
         return;
 
     const qint64 key = keyOf(socket);
-    auto it = m_clients.find(key);
-    if (it == m_clients.end())
+    if (!m_clients.contains(key))
         return;
 
-    it.value().buffer.append(socket->readAll());
+    m_clients[key].buffer.append(socket->readAll());
 
     while (true) {
+        auto it = m_clients.find(key);
+        if (it == m_clients.end())
+            return;
+
         const qint64 index = it.value().buffer.indexOf('\n');
         if (index < 0)
             break;
@@ -149,6 +152,8 @@ void ChatServer::onReadyRead()
                 {QStringLiteral("text"), msg.error}});
             continue;
         }
+        // 每轮重新查找：handleMessage 内部可能增删连接（logout、登录），
+        // 旧的迭代器会失效，继续使用会导致崩溃
         handleMessage(key, msg);
     }
 }

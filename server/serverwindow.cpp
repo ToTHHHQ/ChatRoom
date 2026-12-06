@@ -52,7 +52,7 @@ ServerWindow::~ServerWindow()
 
 void ServerWindow::setupUi()
 {
-    setWindowTitle(QStringLiteral("聊天室服务器 - 多线程版"));
+    setWindowTitle(QStringLiteral("聊天室服务器"));
 
     QWidget *central = new QWidget(this);
     QVBoxLayout *root = new QVBoxLayout(central);
